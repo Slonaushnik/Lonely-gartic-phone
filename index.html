@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lonely Gartic</title>
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <div id="test"></div>
+    <section id="menu" hidden>
+        <h1>Lonely Gartic</h1>
+        <button id="play-btn">Играть</button>   
+    </section>
+
+    <section id="settings"  hidden>
+        <h2>Настройки</h2>
+
+        Время на ход:
+        <select id="turn-time">
+            <option value="0" selected>Неограниченное</option>
+            <option value="3">3 cек</option>
+            <option value="30">30 cек</option>
+            <option value="60">1 мин</option>
+            <option value="180">3 мин</option>
+            <option value="300">5 мин</option>
+        </select>
+        <br>
+        <button id="begin-btn">
+            Играть
+        </button>
+    </section>
+
+    <section id="drawing" class="game-screen">
+        <p id="drawing-title"></p>
+        <p id="drawing-prompt"></p>
+        <div id="draw-area">
+            <canvas id="drawing-canvas" width="1000" height="750"></canvas>
+            <div id="tools">
+                <input type="range" id="brush-size" min="1" max="50" value="5">
+                <input type="color" id="brush-color" value="#000000">
+                <button id="brush-btn" class="tool-active"><img src="img/brush-icon.png" alt="Кисть" height="30" width="30"></button>
+                <button id="eraser-btn"><img src="img/eraser-icon.png" alt="Стирка" height="30" width="30"></button>
+                <button id="fill-btn"><img src="img/fill-icon.png" alt="Заливка" height="30" width="30"></button>
+            </div>
+            <button id="drawing-finish-btn">Завершить</button>
+        </div>
+    </section>
+
+    <section id="first-discription" class="game-screen" hidden> 
+        <p>Раунд 1. Напиши что-нибудь</p>
+        <input placeholder="Что же написать этой вашей ИИ-шке..." id="first-discription-input" class="discr-input">
+        <button id="first-finish-btn">Завершить</button>
+    </section>
+
+    <section id="discription" class="game-screen" hidden>
+        <p>Раунд 3. Опиши что ты видишь</p>
+        <img src = "https://png.pngtree.com/png-vector/20191107/ourmid/pngtree-abstract-square-shape-beautiful-repeat-pattern-design-png-image_1953439.jpg" alt="рисунок" id="picture" height="1000" width="1000">
+        <br>
+        <input placeholder="Хммм, что же тут нарисовано..."  id="discription-input" class="discr-input">
+        <button id="discription-finish-btn">Завершить</button>
+    </section>
+    <section id="results" class="game-screen" hidden>
+        <h2>Посмотрим что получилось</h2>
+
+        <label for="story-select">Выбери историю:</label>
+
+        <select id="story-select">
+            <option value="0">История 1</option>
+            <option value="1">История 2</option>
+            <option value="2">История 3</option>
+            <option value="3">История 4</option>
+        </select>
+
+        <div id="story-container"></div>
+    </section>
+
+
+    <script src="drawing.js"></script>
+    <script src="game-cycle.js"></script>
+</body>
+</html>
